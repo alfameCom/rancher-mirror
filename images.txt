@@ -3,6 +3,7 @@ rancher/fleet-agent:v0.10.4
 rancher/fleet-agent:v0.11.4
 rancher/fleet-agent:v0.12.4
 rancher/fleet-agent:v0.13.4
+rancher/fleet-agent:v0.14.3
 rancher/hardened-addon-resizer:1.8.20-build20240410
 rancher/hardened-addon-resizer:1.8.20-build20241001
 rancher/hardened-addon-resizer:1.8.22-build20250110
@@ -181,6 +182,7 @@ rancher/kubectl:v1.23.3
 rancher/kubectl:v1.31.1
 rancher/kubectl:v1.32.2
 rancher/kubectl:v1.33.5
+rancher/kuberlr-kubectl:v6.0.0
 rancher/kube-webhook-certgen:v1.14.5-hardened2
 rancher/mirrored-calico-apiserver:v3.27.2
 rancher/mirrored-calico-apiserver:v3.27.3
@@ -474,12 +476,14 @@ rancher/rancher-agent:v2.9.3
 rancher/rancher-agent:v2.10.3
 rancher/rancher-agent:v2.11.3
 rancher/rancher-agent:v2.12.3
+rancher/rancher-agent:v2.13.3
 rancher/rancher-webhook:v0.4.16
 rancher/rancher-webhook:v0.4.18
 rancher/rancher-webhook:v0.5.3
 rancher/rancher-webhook:v0.6.4
 rancher/rancher-webhook:v0.7.3
 rancher/rancher-webhook:v0.8.3
+rancher/rancher-webhook:v0.9.3
 rancher/rke2-cloud-provider:v1.28.2-build20231016
 rancher/rke2-cloud-provider:v1.28.15-0.20241016053552-63bfb1936862-build20241016
 rancher/rke2-cloud-provider:v1.29.3-build20240515
@@ -507,6 +511,7 @@ rancher/shell:v0.2.2
 rancher/shell:v0.3.1
 rancher/shell:v0.4.1
 rancher/shell:v0.5.0
+rancher/shell:v0.6.2
 rancher/system-agent-installer-rke2:v1.27.12-rke2r1
 rancher/system-agent-installer-rke2:v1.27.16-rke2r2
 rancher/system-agent-installer-rke2:v1.28.15-rke2r1
@@ -522,8 +527,10 @@ rancher/system-agent:v0.3.10-suc
 rancher/system-agent:v0.3.11-suc
 rancher/system-agent:v0.3.12-suc
 rancher/system-agent:v0.3.13-suc
+rancher/system-agent:v0.3.14-suc
 rancher/system-upgrade-controller:v0.13.1
 rancher/system-upgrade-controller:v0.13.4
 rancher/system-upgrade-controller:v0.14.2
 rancher/system-upgrade-controller:v0.15.2
 rancher/system-upgrade-controller:v0.16.3
+rancher/system-upgrade-controller:v0.17.0
