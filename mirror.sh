@@ -4,6 +4,10 @@
 # Source is registry.rancher.com rather than docker.io: it carries the same
 # images, allows anonymous pulls, and has no pull rate limit.
 #
+# A line that starts with a registry host (e.g. docker.io/praqma/...) is
+# copied from that registry instead, for images registry.rancher.com does not
+# carry. The host is dropped from the destination path.
+#
 # Usage: ./mirror.sh [filter]
 #   filter  optional substring; only matching images are mirrored
 
@@ -22,8 +26,14 @@ while read -r image; do
   [[ -n "$FILTER" && "$image" != *"$FILTER"* ]] && continue
   total=$((total + 1))
 
-  src="$SRC_REGISTRY/$image"
-  dst="$DST_PREFIX/$image"
+  first="${image%%/*}"
+  if [[ "$image" == */* && ( "$first" == *.* || "$first" == *:* ) ]]; then
+    src="$image"
+    dst="$DST_PREFIX/${image#*/}"
+  else
+    src="$SRC_REGISTRY/$image"
+    dst="$DST_PREFIX/$image"
+  fi
 
   src_digest="$(crane digest "$src" 2>/dev/null)"
   dst_digest="$(crane digest "$dst" 2>/dev/null)"

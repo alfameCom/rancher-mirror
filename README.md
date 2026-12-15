@@ -90,9 +90,34 @@ from `defaultShellVersion` in that release's `build.yaml`. Take the
 `system-upgrade-controller` chart that Rancher installs
 (`CATTLE_SYSTEM_UPGRADE_CONTROLLER_CHART_VERSION` in `package/Dockerfile`).
 
+## Adding a non-Rancher image
+
+Images that `registry.rancher.com` does not carry are listed with their source
+registry, for example:
+
+```
+docker.io/praqma/network-multitool:latest
+```
+
+`mirror.sh` copies such a line from the named registry and drops the host from
+the destination, so the image above is published as
+`ghcr.io/alfamecom/praqma/network-multitool:latest`. Anonymous Docker Hub pulls
+are rate limited, so keep these entries few.
+
+The `rewrite` rule above only covers `rancher/*`. A cluster pulls a mirrored
+non-Rancher image either by referencing it directly
+(`ghcr.io/alfamecom/praqma/network-multitool:latest`) or through an additional
+rewrite rule in the cluster's registry configuration:
+
+```yaml
+    rewrite:
+      "^rancher/(.*)": "alfamecom/rancher/$1"
+      "^praqma/(.*)": "alfamecom/praqma/$1"
+```
+
 ## Source and integrity
 
-Images are copied from `registry.rancher.com`, which allows anonymous pulls and
+Rancher and RKE2 images are copied from `registry.rancher.com`, which allows anonymous pulls and
 imposes no rate limit, unlike anonymous Docker Hub access. `crane copy`
 reproduces the manifest as-is, so mirrored images keep the upstream digest and
 all platforms. Verify any image with:
